@@ -140,7 +140,7 @@ HOME = f'''  <main id="contenu" tabindex="-1">
         </div>
         <div class="hero-visual">
           <div class="hero-blob" aria-hidden="true"></div>
-          <img class="hero-main" src="/img/ambiance/accueil-routine.webp" alt="Femme appliquant un soin Naturise" width="1200" height="1400" fetchpriority="high">
+          <img class="hero-main" src="/img/ambiance/accueil-routine.webp" alt="Femme appliquant un soin Naturise" width="1000" height="1334" fetchpriority="high">
           <a class="hero-pick hero-pick-1" href="/boutique.html?categorie=vitamines-complements"><img src="/img/produits/moringa.webp" alt="" width="800" height="800"><span><small>Best-seller</small><strong>Moringa Bio</strong><em>8 500 FCFA</em></span></a>
           <a class="hero-pick hero-pick-2" href="/boutique.html?categorie=soins-de-la-peau"><img src="/img/produits/serum.webp" alt="" width="800" height="800"><span><small>Coup de cœur</small><strong>Sérum Éclat</strong><em>14 900 FCFA</em></span></a>
           <svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c">100% NATUREL · DAKAR · NATURISE · </textPath></text><text x="60" y="68" text-anchor="middle" class="leaf">🌿</text></svg>
@@ -190,7 +190,7 @@ CATEGORIES = '  <main class="shell shop-page" id="contenu" tabindex="-1">\n' + p
 CONSEILS = '  <main class="shell shop-page" id="contenu" tabindex="-1">\n' + page_hero("Conseils", "Le journal", "Prendre soin de soi, simplement", "Des repères autour des routines beauté, du bien-être et de la nutrition.", "img/boutique-hero.webp") + '''    <div class="articles">
       <article class="article-card"><img src="/img/ambiance/peau-eclatante.webp" alt="" width="800" height="800" loading="lazy"><div><p class="shop-eyebrow">Beauté</p><h2>Les gestes essentiels pour une peau éclatante</h2><p>Nettoyer, traiter, hydrater, protéger : la routine en 4 étapes adaptée au climat de Dakar.</p><span class="soon">Bientôt disponible</span></div></article>
       <article class="article-card"><img src="/img/produits/moringa.webp" alt="" width="800" height="800" loading="lazy"><div><p class="shop-eyebrow">Bien-être</p><h2>Le moringa, allié énergie du quotidien</h2><p>Pourquoi cette plante est-elle si appréciée et comment l’intégrer à votre routine ?</p><span class="soon">Bientôt disponible</span></div></article>
-      <article class="article-card"><img src="/img/produits/whey.webp" alt="" width="800" height="800" loading="lazy"><div><p class="shop-eyebrow">Nutrition</p><h2>Bien choisir sa protéine</h2><p>Whey, BCAA, barres : ce qu’il faut savoir pour accompagner votre entraînement.</p><span class="soon">Bientôt disponible</span></div></article>
+      <article class="article-card"><img src="/img/ambiance/conseil-sport.webp" alt="" width="800" height="800" loading="lazy"><div><p class="shop-eyebrow">Nutrition</p><h2>Bien choisir sa protéine</h2><p>Whey, BCAA, barres : ce qu’il faut savoir pour accompagner votre entraînement.</p><span class="soon">Bientôt disponible</span></div></article>
     </div>
   </main>
 '''
