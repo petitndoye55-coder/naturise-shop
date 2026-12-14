@@ -32,7 +32,7 @@ def head(title, desc, path):
   </div></div>
   <header class="site-header">
     <div class="shell header-main">
-      <a class="wordmark" href="/" aria-label="Naturise, accueil"><img src="/naturise-logo.jpeg" alt="" width="400" height="400"></a>
+      <a class="wordmark" href="/" aria-label="Naturise, accueil"><img src="/img/naturise-logo.png" alt="Naturise" width="668" height="178"></a>
       <form class="header-search" action="/boutique.html" method="get" role="search" data-search-form>
         <input type="search" name="q" data-search aria-label="Rechercher un produit" placeholder="Rechercher un produit, une marque…" maxlength="100">
         <button type="submit" aria-label="Lancer la recherche">Rechercher</button>
@@ -61,7 +61,7 @@ FOOT = f'''  <section class="wa-band"><div class="shell wa-band-inner">
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div class="footer-brand">
-        <a class="wordmark" href="/" aria-label="Naturise, accueil"><img src="/naturise-logo.jpeg" alt="" width="400" height="400" loading="lazy"></a>
+        <a class="wordmark" href="/" aria-label="Naturise, accueil"><img src="/img/naturise-logo-blanc.png" alt="Naturise" width="668" height="178" loading="lazy"></a>
         <p>Votre boutique bien-être à Dakar : compléments, nutrition, aromathérapie et soins naturels.</p>
       </div>
       <nav aria-label="Boutique"><h2>Boutique</h2>
@@ -120,20 +120,30 @@ CAT_TILES = '    <div class="cat-tiles">\n' + "\n".join(
     for k,n,img in CATS) + '\n    </div>\n'
 
 HOME = f'''  <main id="contenu" tabindex="-1">
-    <section class="home-hero"><div class="shell home-hero-inner">
-      <div class="home-hero-copy">
-        <p class="shop-eyebrow">Boutique bien-être · Dakar</p>
-        <h1>Le meilleur de la nature, <em>livré chez vous.</em></h1>
-        <p class="home-lead">Compléments, nutrition sportive, huiles essentielles et soins de la peau, choisis avec soin et livrés en 24 h partout à Dakar.</p>
-        <div class="home-ctas">
-          <a class="button button-primary" href="/boutique.html">Découvrir la boutique</a>
-          <a class="button button-ghost" href="https://wa.me/{WA}" target="_blank" rel="noopener">Demander conseil</a>
+    <section class="home-hero"><div class="shell">
+      <div class="hero-stage">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="home-hero-copy">
+          <p class="hero-tag"><span class="dot"></span> Nouveau · Livraison 24 h à Dakar</p>
+          <h1>Le meilleur<br>de la nature, <em>livré chez vous.</em></h1>
+          <p class="home-lead">Compléments, nutrition sportive, huiles essentielles et soins de la peau, choisis avec soin pour votre énergie et votre éclat.</p>
+          <div class="home-ctas">
+            <a class="button button-fluo" href="/boutique.html">Découvrir la boutique <span aria-hidden="true">→</span></a>
+            <a class="button button-outline-light" href="https://wa.me/{WA}" target="_blank" rel="noopener">Demander conseil</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>24 h</strong><span>Livraison Dakar</span></li>
+            <li><strong>100 %</strong><span>Sélection naturelle</span></li>
+            <li><strong>4</strong><span>Univers bien-être</span></li>
+          </ul>
         </div>
-        <ul class="home-points"><li>✓ Livraison 24 h</li><li>✓ Paiement à la livraison</li><li>✓ Conseil personnalisé</li></ul>
-      </div>
-      <div class="home-hero-media">
-        <img src="/img/accueil-hero.webp" alt="Soins naturels Naturise" width="1600" height="1100" fetchpriority="high">
-        <div class="float-card"><span>🌿</span><div><strong>100 % sélection naturelle</strong><small>Ingrédients choisis avec exigence</small></div></div>
+        <div class="hero-visual">
+          <div class="hero-blob" aria-hidden="true"></div>
+          <img class="hero-main" src="/img/accueil-hero.webp" alt="Soins naturels Naturise" width="1600" height="1100" fetchpriority="high">
+          <a class="hero-pick hero-pick-1" href="/boutique.html?categorie=vitamines-complements"><img src="/img/produits/moringa.webp" alt="" width="800" height="800"><span><small>Best-seller</small><strong>Moringa Bio</strong><em>8 500 FCFA</em></span></a>
+          <a class="hero-pick hero-pick-2" href="/boutique.html?categorie=soins-de-la-peau"><img src="/img/produits/serum.webp" alt="" width="800" height="800"><span><small>Coup de cœur</small><strong>Sérum Éclat</strong><em>14 900 FCFA</em></span></a>
+          <svg class="hero-stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c">100% NATUREL · DAKAR · NATURISE · </textPath></text><text x="60" y="68" text-anchor="middle" class="leaf">🌿</text></svg>
+        </div>
       </div>
     </div></section>
     <div class="shell">
