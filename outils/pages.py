@@ -149,9 +149,6 @@ HOME = f'''  <main id="contenu" tabindex="-1">
     </div></section>
     <div class="shell">
 {TRUST}
-      <section class="home-section cat-section">
-        <div class="section-head"><div><p class="shop-eyebrow">Nos univers</p><h2>Acheter par <em>catégorie</em></h2></div><a class="text-link" href="/boutique.html">Tout voir →</a></div>
-{CAT_TILES}      </section>
       <section class="home-section">
         <div class="section-head"><div><p class="shop-eyebrow">Sélection</p><h2>Nos produits vedettes</h2></div><a class="text-link" href="/boutique.html">Voir la boutique →</a></div>
         <div class="product-grid" data-grid data-limit="8"></div>
