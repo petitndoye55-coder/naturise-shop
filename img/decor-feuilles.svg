@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none" stroke="#0b503d" stroke-width="2" stroke-linecap="round">
+  <!-- Branche de moringa -->
+  <g transform="translate(90 110) rotate(-25)">
+    <path d="M0 0 C 40 120, 60 240, 40 380"/>
+    <g fill="#087b54" fill-opacity=".35">
+      <ellipse cx="22" cy="40" rx="9" ry="18" transform="rotate(-50 22 40)"/><ellipse cx="45" cy="60" rx="9" ry="18" transform="rotate(40 45 60)"/>
+      <ellipse cx="35" cy="110" rx="9" ry="18" transform="rotate(-50 35 110)"/><ellipse cx="62" cy="130" rx="9" ry="18" transform="rotate(40 62 130)"/>
+      <ellipse cx="45" cy="185" rx="9" ry="18" transform="rotate(-50 45 185)"/><ellipse cx="72" cy="205" rx="9" ry="18" transform="rotate(40 72 205)"/>
+      <ellipse cx="48" cy="260" rx="9" ry="18" transform="rotate(-50 48 260)"/><ellipse cx="74" cy="280" rx="9" ry="18" transform="rotate(40 74 280)"/>
+    </g>
+  </g>
+  <!-- Grande feuille -->
+  <g transform="translate(560 120) rotate(30)">
+    <path d="M0 0 C 90 60, 110 200, 0 300 C -110 200, -90 60, 0 0 Z" fill="#c6ff3d" fill-opacity=".25"/>
+    <path d="M0 10 L0 290 M0 80 L45 50 M0 80 L-45 50 M0 150 L55 115 M0 150 L-55 115 M0 220 L45 190 M0 220 L-45 190"/>
+  </g>
+  <!-- Fleur de lavande -->
+  <g transform="translate(330 520) rotate(15)">
+    <path d="M0 0 L0 260"/>
+    <g fill="#087b54" fill-opacity=".3"><circle cx="-7" cy="10" r="7"/><circle cx="7" cy="25" r="7"/><circle cx="-7" cy="40" r="7"/><circle cx="7" cy="55" r="7"/><circle cx="-7" cy="70" r="7"/><circle cx="7" cy="85" r="7"/></g>
+  </g>
+  <!-- Feuille d'eucalyptus -->
+  <g transform="translate(720 560) rotate(-20)">
+    <path d="M0 0 C 20 90, 10 200, -20 300"/>
+    <g fill="#c6ff3d" fill-opacity=".3"><circle cx="-25" cy="60" r="24"/><circle cx="28" cy="120" r="26"/><circle cx="-22" cy="190" r="24"/><circle cx="20" cy="255" r="22"/></g>
+  </g>
+  <!-- Petite feuille + gouttes -->
+  <g transform="translate(130 640) rotate(-60)"><path d="M0 0 C 50 30, 60 110, 0 160 C -60 110, -50 30, 0 0 Z" fill="#087b54" fill-opacity=".2"/><path d="M0 8 L0 150"/></g>
+  <g fill="#c6ff3d" fill-opacity=".5" stroke="none"><circle cx="470" cy="80" r="6"/><circle cx="250" cy="380" r="4"/><circle cx="820" cy="380" r="5"/><circle cx="560" cy="820" r="7"/></g>
+</svg>
