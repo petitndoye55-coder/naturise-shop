@@ -88,6 +88,7 @@ FOOT = f'''  <section class="wa-band"><div class="shell wa-band-inner">
   </dialog>
   <script src="/produits.js"></script>
   <script src="/boutique.js"></script>
+  <script src="/anim.js" defer></script>
 </body>
 </html>
 '''

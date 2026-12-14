@@ -1153,3 +1153,110 @@ body::after {
   .home-ctas .button { flex: 1 1 auto; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-blob, .hero-pick, .hero-stamp, .hero-tag .dot { animation: none; } }
+
+/* ───── Animations ───── */
+:root { --ease: cubic-bezier(.2,.75,.25,1); }
+
+/* Apparition au défilement */
+.js-anim [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease) var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms); }
+.js-anim [data-reveal].in { opacity: 1; transform: none; }
+.js-anim .cat-tiles > [data-reveal] { transform: translateY(30px) scale(.96); }
+.js-anim .cat-tiles > [data-reveal].in { transform: none; transition: opacity .7s var(--ease) var(--d), transform .7s var(--ease) var(--d); }
+.product-card { animation: none; }
+.js-anim .cat-tile[data-reveal].in { transition: transform .25s ease-out, opacity .7s var(--ease) var(--d); }
+
+/* Entrée de la bannière d'accueil */
+.js-anim .hero-stage { clip-path: inset(6% 4% round 2rem); opacity: 0; transition: clip-path 1.1s var(--ease), opacity .6s ease; }
+.js-anim.is-loaded .hero-stage { clip-path: inset(0 0 round 2rem); opacity: 1; }
+.js-anim .home-hero-copy > * { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js-anim.is-loaded .home-hero-copy > * { opacity: 1; transform: none; }
+.js-anim.is-loaded .home-hero-copy > :nth-child(1) { transition-delay: .25s; }
+.js-anim.is-loaded .home-hero-copy > :nth-child(2) { transition-delay: .35s; }
+.js-anim.is-loaded .home-hero-copy > :nth-child(3) { transition-delay: .5s; }
+.js-anim.is-loaded .home-hero-copy > :nth-child(4) { transition-delay: .62s; }
+.js-anim.is-loaded .home-hero-copy > :nth-child(5) { transition-delay: .74s; }
+.js-anim .hero-main { opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease .3s, transform 1.6s var(--ease) .3s; }
+.js-anim.is-loaded .hero-main { opacity: 1; transform: none; }
+.js-anim .hero-blob { scale: .6; opacity: 0; transition: scale 1.2s var(--ease) .2s, opacity .8s ease .2s; }
+.js-anim.is-loaded .hero-blob { scale: 1; opacity: .9; }
+.js-anim .hero-pick, .js-anim .hero-stamp { opacity: 0; translate: 0 30px; transition: opacity .7s ease, translate .8s var(--ease); }
+.js-anim.is-loaded .hero-pick-2 { opacity: 1; translate: 0 0; transition-delay: .9s; }
+.js-anim.is-loaded .hero-pick-1 { opacity: 1; translate: 0 0; transition-delay: 1.05s; }
+.js-anim.is-loaded .hero-stamp { opacity: 1; translate: 0 0; transition-delay: 1.2s; }
+.hero-visual { will-change: transform; }
+
+/* Bannières des pages intérieures */
+.js-anim .shop-hero > img { transform: scale(1.1); transition: transform 1.8s var(--ease); }
+.js-anim.is-loaded .shop-hero > img { transform: none; }
+.js-anim .shop-hero-text > * { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js-anim.is-loaded .shop-hero-text > * { opacity: 1; transform: none; }
+.js-anim.is-loaded .shop-hero-text > :nth-child(2) { transition-delay: .12s; }
+.js-anim.is-loaded .shop-hero-text > :nth-child(3) { transition-delay: .22s; }
+.js-anim.is-loaded .shop-hero-text > :nth-child(4) { transition-delay: .32s; }
+
+/* En-tête compact + barre de progression */
+.site-header { transition: box-shadow .3s, background .3s; }
+.site-header .header-main { transition: padding .3s var(--ease); }
+.site-header.is-scrolled { box-shadow: 0 8px 30px rgb(20 61 50 / .08); background: rgb(255 255 255 / .9); }
+.site-header.is-scrolled .header-main { padding-block: .45rem; }
+.site-header .wordmark img { transition: block-size .3s var(--ease); }
+.site-header.is-scrolled .wordmark img { block-size: 2.1rem; }
+.scroll-progress { position: fixed; inset: 0 0 auto 0; block-size: 3px; z-index: 60; background: linear-gradient(90deg, var(--green), var(--fluo)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* Bande d'annonce défilante */
+@media (max-width: 52rem) {
+  .announce-inner { justify-content: flex-start; white-space: nowrap; animation: ticker 16s linear infinite; inline-size: max-content; }
+  .announce-hide { display: inline; }
+  .announce { overflow: hidden; }
+}
+@keyframes ticker { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+/* Liens de navigation soulignés */
+.category-links a, .utility-links a { position: relative; }
+.category-links a::after, .utility-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; block-size: 2px; background: var(--fluo-dark); transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease); }
+.category-links a:hover::after, .utility-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Boutons : reflet qui suit la souris + brillance */
+.button-fluo, .button-primary, .cart-button { position: relative; overflow: hidden; isolation: isolate; }
+.button-fluo::before, .button-primary::before, .cart-button::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(120px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .45), transparent 60%); opacity: 0; transition: opacity .3s; }
+.button-fluo:hover::before, .button-primary:hover::before, .cart-button:hover::before { opacity: 1; }
+.button-fluo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .6) 50%, transparent 65%); transform: translateX(-120%); animation: shine 3.5s ease-in-out 2s infinite; }
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.button:active, .chip:active, .cart-button:active { transform: scale(.97); }
+
+/* Cartes produits */
+.product-card .product-add { transition: background .25s, color .25s, transform .2s; }
+.product-add.added { animation: pop .45s var(--ease); background: var(--fluo); color: var(--ink); }
+@keyframes pop { 40% { transform: scale(1.06); } }
+[data-cart-count].bump { animation: bump .5s var(--ease); display: inline-block; }
+@keyframes bump { 30% { transform: scale(1.6); } 60% { transform: scale(.9); } }
+.fly-to-cart { position: fixed; z-index: 80; object-fit: cover; pointer-events: none; box-shadow: 0 10px 30px rgb(0 0 0 / .25); }
+.product-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / .35) 50%, transparent 60%); transform: translateX(-100%); transition: transform .8s var(--ease); pointer-events: none; }
+.product-card:hover .product-media::after { transform: translateX(100%); }
+.badge-promo { animation: wiggle 4s ease-in-out infinite; }
+@keyframes wiggle { 0%, 90%, 100% { rotate: 0deg; } 93% { rotate: -8deg; } 96% { rotate: 6deg; } }
+
+/* Panier : ouverture glissée */
+.cart-dialog[open] { animation: slide-in .45s var(--ease); }
+.cart-dialog[open]::backdrop { animation: fade-in .3s ease; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(40px); } }
+@keyframes fade-in { from { opacity: 0; } }
+.cart-items li { animation: slide-in .35s var(--ease) both; }
+.cart-fab { transition: transform .25s var(--ease), box-shadow .25s; }
+.cart-fab:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 14px 30px rgb(0 0 0 / .28); }
+
+/* Étapes et cartes d'info */
+.steps-list li, .values li, .trust-bar li { transition: transform .3s var(--ease), box-shadow .3s, opacity .7s var(--ease) var(--d, 0ms); }
+.steps-list li:hover, .values li:hover, .trust-bar li:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgb(20 61 50 / .1); }
+.trust-bar li:hover span { animation: bump .6s var(--ease); }
+.steps-list li:hover b { animation: spin-once .6s var(--ease); }
+@keyframes spin-once { to { rotate: 360deg; } }
+
+/* Décor de fond qui respire doucement */
+body::after { animation: breathe 10s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .6; scale: 1.1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js-anim [data-reveal], .js-anim .home-hero-copy > *, .js-anim .hero-stage, .js-anim .hero-main, .js-anim .hero-pick, .js-anim .hero-stamp, .js-anim .hero-blob, .js-anim .shop-hero-text > * { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; scale: 1 !important; }
+}
