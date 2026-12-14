@@ -43,20 +43,28 @@
   </header>
   <main class="shell shop-page" id="contenu" tabindex="-1">
     <section class="shop-hero">
-      <img src="/hero-wellness.png" alt="" width="1600" height="600">
+      <img src="/img/boutique-hero.webp" alt="" width="1800" height="640" fetchpriority="high">
       <div class="shop-hero-text">
         <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span aria-current="page">Boutique</span></nav>
+        <p class="shop-eyebrow">Bien-être naturel · Dakar</p>
+        <h1 data-title>Tous nos produits</h1>
+        <p class="shop-lead">Compléments, nutrition sportive, aromathérapie et soins de la peau, sélectionnés pour leur qualité.</p>
       </div>
     </section>
+    <ul class="trust-bar" aria-label="Nos engagements">
+      <li><span aria-hidden="true">🚚</span><div><strong>Livraison 24 h</strong><small>partout à Dakar</small></div></li>
+      <li><span aria-hidden="true">🌿</span><div><strong>Produits naturels</strong><small>sélection rigoureuse</small></div></li>
+      <li><span aria-hidden="true">💬</span><div><strong>Conseil WhatsApp</strong><small>réponse rapide</small></div></li>
+      <li><span aria-hidden="true">💵</span><div><strong>Paiement à la livraison</strong><small>Wave, Orange Money, espèces</small></div></li>
+    </ul>
     <header class="shop-head">
-      <h1 data-title>Tous nos produits</h1>
-      <p>Compléments naturels, nutrition sportive, aromathérapie et soins de la peau. Livraison rapide à Dakar, commande simple sur WhatsApp.</p>
       <div class="shop-chips" role="group" aria-label="Affichage">
         <button type="button" class="chip" data-chip="tous">Tous</button>
         <button type="button" class="chip" data-chip="promo">% En promos</button>
         <button type="button" class="chip" data-chip="vedette">★ Vedettes</button>
-        <button type="button" class="chip chip-filters" data-filters-toggle>Filtres</button>
+        <button type="button" class="chip chip-filters" data-filters-toggle>⚙ Filtres</button>
       </div>
+      <p class="shop-count" data-count></p>
     </header>
     <div class="shop-layout">
       <aside class="shop-filters" aria-labelledby="filtres-titre">
@@ -88,7 +96,6 @@
         </form>
       </aside>
       <section class="shop-results" aria-live="polite">
-        <p class="shop-count" data-count></p>
         <div class="product-grid" data-grid></div>
         <p class="shop-empty" data-empty hidden>Aucun produit ne correspond à votre recherche.</p>
       </section>

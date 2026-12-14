@@ -10,4 +10,5 @@ mkdirSync(out, { recursive: true });
 for (const file of readdirSync('.')) {
   if (keep.test(file) && !skip.has(file)) cpSync(file, `${out}/${file}`);
 }
+cpSync('img', `${out}/img`, { recursive: true });
 console.log(`Site statique copié dans ${out}`);
