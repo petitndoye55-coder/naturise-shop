@@ -4,10 +4,10 @@ import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WA = "221774401669"
 
-CATS = [("vitamines-complements", "Vitamines & compléments", "img/produits/moringa.webp"),
-        ("nutrition-sportive", "Nutrition sportive", "img/produits/whey.webp"),
-        ("aromatherapie", "Aromathérapie", "img/produits/lavande.webp"),
-        ("soins-de-la-peau", "Soins de la peau", "img/produits/serum.webp")]
+CATS = [("vitamines-complements", "Vitamines & compléments", "img/categories/vitamines-complements.webp"),
+        ("nutrition-sportive", "Nutrition sportive", "img/categories/nutrition-sportive.webp"),
+        ("aromatherapie", "Aromathérapie", "img/categories/aromatherapie.webp"),
+        ("soins-de-la-peau", "Soins de la peau", "img/categories/soins-de-la-peau.webp")]
 
 def head(title, desc, path):
     return f'''<!doctype html>
@@ -117,7 +117,7 @@ def page_hero(name, eyebrow, title, lead, img):
 '''
 
 CAT_TILES = '    <div class="cat-tiles">\n' + "\n".join(
-    f'      <a class="cat-tile" href="/boutique.html?categorie={k}"><img src="/{img}" alt="" width="800" height="800" loading="lazy"><span>{n.replace("&","&amp;")}<small>Découvrir →</small></span></a>'
+    f'      <a class="cat-tile" href="/boutique.html?categorie={k}"><img src="/{img}" alt="" width="900" height="1200" loading="lazy"><span>{n.replace("&","&amp;")}<small>Découvrir →</small></span></a>'
     for k,n,img in CATS) + '\n    </div>\n'
 
 HOME = f'''  <main id="contenu" tabindex="-1">

@@ -90,6 +90,11 @@
     count.textContent = `${list.length} produit${list.length > 1 ? 's' : ''}`;
     empty.hidden = list.length > 0;
     title.textContent = cat ? categories[cat] : 'Tous nos produits';
+    const heroImg = document.querySelector('.shop-hero > img');
+    if (heroImg) {
+      const src = cat ? `/img/categories/${cat}-large.webp` : '/img/boutique-hero.webp';
+      if (!heroImg.src.endsWith(src)) heroImg.src = src;
+    }
     for (const c of document.querySelectorAll('[data-chip]')) c.setAttribute('aria-pressed', String(c.dataset.chip === chip));
   }
 
