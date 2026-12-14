@@ -12,6 +12,8 @@
     const samePage = u.pathname === here || (u.pathname === '/boutique.html' && here === '/boutique');
     if (samePage && (u.searchParams.get('categorie') || null) === (cat || null)) a.setAttribute('aria-current', 'page');
   }
+  const actif = document.querySelector('.category-links a[aria-current]');
+  if (actif) { const bar = actif.parentElement; bar.scrollLeft = actif.offsetLeft - (bar.clientWidth - actif.offsetWidth) / 2; }
 
   // 1. Entrée de la bannière
   requestAnimationFrame(() => root.classList.add('is-loaded'));

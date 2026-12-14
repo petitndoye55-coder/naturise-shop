@@ -1,7 +1,9 @@
 # Génère les pages du site avec un en-tête et un pied de page communs.
 # Usage : python3 outils/pages.py   (puis npm run build)
+import time
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+V = str(int(time.time()))
 WA = "221774401669"
 
 CATS = [("vitamines-complements", "Vitamines & compléments", "img/categories/vitamines-complements.webp"),
@@ -23,7 +25,7 @@ def head(title, desc, path):
   <meta property="og:image" content="https://naturise-shop.pages.dev/img/ambiance/accueil-routine.webp">
   <meta name="theme-color" content="#0b503d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v={V}">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -86,9 +88,9 @@ FOOT = f'''  <section class="wa-band"><div class="shell wa-band-inner">
     <p class="cart-total">Total : <strong data-cart-total>0 FCFA</strong></p>
     <a class="button button-primary" data-cart-order target="_blank" rel="noopener" hidden>Commander sur WhatsApp</a>
   </dialog>
-  <script src="/produits.js"></script>
-  <script src="/boutique.js"></script>
-  <script src="/anim.js" defer></script>
+  <script src="/produits.js?v={V}"></script>
+  <script src="/boutique.js?v={V}"></script>
+  <script src="/anim.js?v={V}" defer></script>
 </body>
 </html>
 '''

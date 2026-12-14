@@ -90,6 +90,17 @@
     count.textContent = `${list.length} produit${list.length > 1 ? 's' : ''}`;
     empty.hidden = list.length > 0;
     title.textContent = cat ? categories[cat] : 'Tous nos produits';
+    const lead = document.querySelector('.shop-lead');
+    if (lead) {
+      lead.dataset.base ??= lead.textContent;
+      const leads = {
+        'vitamines-complements': 'Vitamines, minéraux et super-aliments pour l’énergie et les défenses au quotidien.',
+        'nutrition-sportive': 'Protéines, BCAA et récupération pour progresser à la salle comme sur le terrain.',
+        'aromatherapie': 'Huiles essentielles et végétales pures pour se détendre et prendre soin de soi.',
+        'soins-de-la-peau': 'Sérums, crèmes et huiles pour une peau nette, hydratée et éclatante.'
+      };
+      lead.textContent = leads[cat] || lead.dataset.base;
+    }
     const heroImg = document.querySelector('.shop-hero > img');
     if (heroImg) {
       const src = cat ? `/img/categories/${cat}.webp` : '/img/boutique-hero.webp';
