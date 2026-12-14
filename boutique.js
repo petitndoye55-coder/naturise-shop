@@ -20,7 +20,7 @@
     const wa = new URL(`https://wa.me/${WHATSAPP}`);
     wa.searchParams.set('text', `Bonjour NATURISE, je suis intéressé(e) par : ${p.marque} ${p.nom} (${p.format}) – ${fcfa(p.prix)}`);
     return `<article class="product-card">
-      <div class="product-media">
+      <div class="product-media" data-zoom="${p.id}" role="button" tabindex="0" aria-label="Agrandir la photo : ${p.nom}">
         ${promo ? `<span class="badge badge-promo">-${pct}%</span>` : ''}
         ${p.vedette ? '<span class="badge badge-star">★ Vedette</span>' : ''}
         <img src="/${p.image}" alt="${p.nom}" loading="lazy" width="400" height="400">
@@ -148,7 +148,38 @@
     order.href = url;
   }
 
+  // Photo produit en grand
+  function openZoom(id) {
+    const p = (window.PRODUITS || []).find((x) => x.id === id);
+    if (!p) return;
+    let dlg = document.querySelector('.zoom-dialog');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'zoom-dialog';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-zoom-close]')) dlg.close(); });
+    }
+    const promo = p.ancienPrix && p.ancienPrix > p.prix;
+    dlg.innerHTML = `
+      <button class="zoom-close" type="button" data-zoom-close aria-label="Fermer">✕</button>
+      <img src="/${p.image}" alt="${p.nom}">
+      <div class="zoom-info">
+        <p class="product-brand">${p.marque}</p>
+        <h2>${p.nom}</h2>
+        <p class="product-format">${p.format}</p>
+        <p class="product-price">${fcfa(p.prix)} ${promo ? `<s>${fcfa(p.ancienPrix)}</s>` : ''}</p>
+        <button class="button button-primary product-add" type="button" data-add="${p.id}" ${p.stock ? '' : 'disabled'}>🛒 Ajouter au panier</button>
+      </div>`;
+    dlg.showModal();
+  }
+  document.addEventListener('keydown', (e) => {
+    const z = e.target.closest?.('[data-zoom]');
+    if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openZoom(z.dataset.zoom); }
+  });
+
   document.addEventListener('click', (e) => {
+    const zoom = e.target.closest('[data-zoom]');
+    if (zoom) { openZoom(zoom.dataset.zoom); return; }
     const add = e.target.closest('[data-add]');
     if (add) {
       cart[add.dataset.add] = (cart[add.dataset.add] || 0) + 1;
