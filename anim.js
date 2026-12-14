@@ -4,6 +4,15 @@
   const root = document.documentElement;
   root.classList.add('js-anim');
 
+  // 0. Lien de menu actif selon la page / catégorie
+  const here = location.pathname.replace(/\/$/, '/index.html');
+  const cat = new URLSearchParams(location.search).get('categorie');
+  for (const a of document.querySelectorAll('.category-links a, .utility-links a')) {
+    const u = new URL(a.href);
+    const samePage = u.pathname === here || (u.pathname === '/boutique.html' && here === '/boutique');
+    if (samePage && (u.searchParams.get('categorie') || null) === (cat || null)) a.setAttribute('aria-current', 'page');
+  }
+
   // 1. Entrée de la bannière
   requestAnimationFrame(() => root.classList.add('is-loaded'));
 
