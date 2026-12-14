@@ -14,26 +14,6 @@
   const form = $('[data-filters]');
   const title = $('[data-title]');
 
-  // Remplir les listes de catégories et de marques
-  const catBox = $('[data-cat-options]');
-  for (const [key, label] of Object.entries(categories)) {
-    const n = produits.filter((p) => p.categorie === key).length;
-    catBox.insertAdjacentHTML('beforeend',
-      `<label class="check"><input type="radio" name="categorie" value="${key}"> ${label} <span>(${n})</span></label>`);
-  }
-  const brandSelect = form.elements.marque;
-  for (const m of [...new Set(produits.map((p) => p.marque))].sort()) {
-    brandSelect.add(new Option(m, m));
-  }
-
-  // État depuis l'URL
-  const params = new URLSearchParams(location.search);
-  if (params.get('categorie')) form.querySelector(`[value="${CSS.escape(params.get('categorie'))}"]`)?.click();
-  let chip = params.get('vue') || 'tous';
-  const q = params.get('q') || '';
-  const searchInput = $('[data-search]');
-  if (searchInput) searchInput.value = q;
-
   function card(p) {
     const promo = p.ancienPrix && p.ancienPrix > p.prix;
     const pct = promo ? Math.round((1 - p.prix / p.ancienPrix) * 100) : 0;
@@ -56,6 +36,34 @@
       </div>
     </article>`;
   }
+
+  if (!form) {
+    if (grid) {
+      const limit = Number(grid.dataset.limit) || 8;
+      grid.innerHTML = produits.filter((p) => p.vedette).concat(produits.filter((p) => !p.vedette)).slice(0, limit).map(card).join('');
+    }
+  } else initShop();
+
+  function initShop() {
+  // Remplir les listes de catégories et de marques
+  const catBox = $('[data-cat-options]');
+  for (const [key, label] of Object.entries(categories)) {
+    const n = produits.filter((p) => p.categorie === key).length;
+    catBox.insertAdjacentHTML('beforeend',
+      `<label class="check"><input type="radio" name="categorie" value="${key}"> ${label} <span>(${n})</span></label>`);
+  }
+  const brandSelect = form.elements.marque;
+  for (const m of [...new Set(produits.map((p) => p.marque))].sort()) {
+    brandSelect.add(new Option(m, m));
+  }
+
+  // État depuis l'URL
+  const params = new URLSearchParams(location.search);
+  if (params.get('categorie')) form.querySelector(`[value="${CSS.escape(params.get('categorie'))}"]`)?.click();
+  let chip = params.get('vue') || 'tous';
+  const q = params.get('q') || '';
+  const searchInput = $('[data-search]');
+  if (searchInput) searchInput.value = q;
 
   function render() {
     const f = new FormData(form);
@@ -92,6 +100,8 @@
   $('[data-search-form]')?.addEventListener('submit', (e) => { e.preventDefault(); render(); grid.scrollIntoView({ behavior: 'smooth' }); });
   for (const c of document.querySelectorAll('[data-chip]')) c.addEventListener('click', () => { chip = c.dataset.chip; render(); });
   $('[data-filters-toggle]')?.addEventListener('click', () => document.body.classList.toggle('filters-open'));
+  render();
+  }
 
   // ── Panier ──
   let cart = {};
@@ -139,6 +149,5 @@
     if (e.target.closest('[data-cart-open]')) dialog.showModal();
   });
 
-  render();
   renderCart();
 })();

@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 
 const out = 'dist/client';
 const keep = /\.(html|css|js|jpe?g|png|svg|webp|ico|txt|xml)$/i;
-const skip = new Set(['build-static.mjs']);
+const skip = new Set(['build-static.mjs', 'app.js']);
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

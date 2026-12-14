@@ -3,43 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boutique bien-être à Dakar | Naturise</title>
-  <meta name="description" content="Parcourez les catégories de la boutique Naturise à Dakar et demandez la disponibilité des produits sur WhatsApp.">
+  <title>Boutique | Naturise Dakar</title>
+  <meta name="description" content="Tous les produits Naturise : vitamines, nutrition sportive, huiles essentielles et soins. Livraison 24 h à Dakar.">
   <link rel="canonical" href="https://naturise-shop.pages.dev/boutique.html">
+  <meta property="og:title" content="Boutique | Naturise Dakar">
+  <meta property="og:description" content="Tous les produits Naturise : vitamines, nutrition sportive, huiles essentielles et soins. Livraison 24 h à Dakar.">
+  <meta property="og:image" content="https://naturise-shop.pages.dev/img/accueil-hero.webp">
+  <meta name="theme-color" content="#0b503d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
-  <header class="site-header" id="top">
+  <div class="announce"><div class="shell announce-inner">
+    <span>🚚 Livraison en 24 h à Dakar</span><span class="announce-hide">🌿 Produits naturels sélectionnés</span><a href="https://wa.me/221774401669" target="_blank" rel="noopener">💬 Conseil gratuit sur WhatsApp</a>
+  </div></div>
+  <header class="site-header">
     <div class="shell header-main">
-      <a class="wordmark" href="/" aria-label="Naturise, accueil">
-        <img src="/naturise-logo.jpeg" alt="" width="400" height="400">
-      </a>
-      <form class="header-search" action="/boutique.html" method="get" role="search" data-search-form aria-label="Rechercher dans le catalogue">
+      <a class="wordmark" href="/" aria-label="Naturise, accueil"><img src="/naturise-logo.jpeg" alt="" width="400" height="400"></a>
+      <form class="header-search" action="/boutique.html" method="get" role="search" data-search-form>
         <input type="search" name="q" data-search aria-label="Rechercher un produit" placeholder="Rechercher un produit, une marque…" maxlength="100">
         <button type="submit" aria-label="Lancer la recherche">Rechercher</button>
       </form>
       <div class="header-actions">
-        <a class="button button-secondary" href="https://wa.me/221774401669" target="_blank" rel="noopener">WhatsApp</a>
-        <button class="button button-secondary" type="button" data-cart-open>Panier (<span data-cart-count>0</span>)</button>
+        <a class="icon-link" href="https://wa.me/221774401669" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="cart-button" type="button" data-cart-open aria-label="Ouvrir le panier">🛒 Panier <span class="cart-badge" data-cart-count>0</span></button>
       </div>
     </div>
-    <div class="category-nav">
-      <div class="shell category-row">
-        <nav class="category-links" aria-label="Catalogue">
-          <a href="/boutique.html">Boutique</a>
-          <a href="/boutique.html?categorie=vitamines-complements">Vitamines &amp; compléments</a>
-          <a href="/boutique.html?categorie=nutrition-sportive">Nutrition sportive</a>
-          <a href="/boutique.html?categorie=aromatherapie">Aromathérapie</a>
-          <a href="/boutique.html?categorie=soins-de-la-peau">Soins de la peau</a>
-        </nav>
-        <nav class="utility-links" aria-label="Informations">
-          <a href="/apropos.html">À propos</a>
-          <a href="/contact.html">Contact</a>
-        </nav>
-      </div>
-    </div>
+    <div class="category-nav"><div class="shell category-row">
+      <nav class="category-links" aria-label="Catalogue">
+        <a href="/boutique.html">Toute la boutique</a>
+        <a href="/boutique.html?categorie=vitamines-complements">Vitamines &amp; compléments</a>
+        <a href="/boutique.html?categorie=nutrition-sportive">Nutrition sportive</a>
+        <a href="/boutique.html?categorie=aromatherapie">Aromathérapie</a>
+        <a href="/boutique.html?categorie=soins-de-la-peau">Soins de la peau</a>
+      </nav>
+      <nav class="utility-links" aria-label="Informations">
+        <a href="/conseils.html">Conseils</a><a href="/apropos.html">À propos</a><a href="/contact.html">Contact</a>
+      </nav>
+    </div></div>
   </header>
   <main class="shell shop-page" id="contenu" tabindex="-1">
     <section class="shop-hero">
@@ -101,6 +103,33 @@
       </section>
     </div>
   </main>
+  <section class="wa-band"><div class="shell wa-band-inner">
+    <div><h2>Besoin d’un conseil ?</h2><p>Notre équipe vous aide à choisir le bon produit, gratuitement, sur WhatsApp.</p></div>
+    <a class="button button-light" href="https://wa.me/221774401669" target="_blank" rel="noopener">Discuter avec nous</a>
+  </div></section>
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="/" aria-label="Naturise, accueil"><img src="/naturise-logo.jpeg" alt="" width="400" height="400" loading="lazy"></a>
+        <p>Votre boutique bien-être à Dakar : compléments, nutrition, aromathérapie et soins naturels.</p>
+      </div>
+      <nav aria-label="Boutique"><h2>Boutique</h2>
+        <a href="/boutique.html?categorie=vitamines-complements">Vitamines &amp; compléments</a>
+        <a href="/boutique.html?categorie=nutrition-sportive">Nutrition sportive</a>
+        <a href="/boutique.html?categorie=aromatherapie">Aromathérapie</a>
+        <a href="/boutique.html?categorie=soins-de-la-peau">Soins de la peau</a>
+      </nav>
+      <nav aria-label="Informations"><h2>Naturise</h2>
+        <a href="/apropos.html">À propos</a><a href="/conseils.html">Conseils</a><a href="/contact.html">Contact</a>
+      </nav>
+      <address><h2>Nous retrouver</h2>
+        <span>N°4085, Sicap Amitié 2</span><span>Allées Seydou Nourou Tall, Dakar</span>
+        <a href="tel:+221774401669">+221 77 440 16 69</a>
+        <a href="mailto:wellness@naturisesn.com">wellness@naturisesn.com</a>
+      </address>
+    </div>
+    <div class="shell footer-bottom"><small>© 2026 Naturise · Dakar, Sénégal</small></div>
+  </footer>
   <button class="cart-fab" type="button" data-cart-open aria-label="Ouvrir le panier">🛒 <span data-cart-count>0</span></button>
   <dialog class="cart-dialog" data-cart aria-labelledby="panier-titre">
     <form method="dialog" class="cart-head"><h2 id="panier-titre">Mon panier</h2><button aria-label="Fermer">✕</button></form>
@@ -109,29 +138,6 @@
     <p class="cart-total">Total : <strong data-cart-total>0 FCFA</strong></p>
     <a class="button button-primary" data-cart-order target="_blank" rel="noopener" hidden>Commander sur WhatsApp</a>
   </dialog>
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div class="footer-brand">
-        <a class="wordmark" href="/" aria-label="Naturise, accueil">
-          <img src="/naturise-logo.jpeg" alt="" width="400" height="400" loading="lazy">
-        </a>
-        <p>Dakar, Sénégal</p>
-      </div>
-      <nav aria-label="Navigation de pied de page">
-        <a href="/#catalogue">Boutique</a>
-        <a href="/categories.html">Catégories</a>
-        <a href="/apropos.html">À propos</a>
-        <a href="/conseils.html">Conseils</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
-      <address>
-        Allées Seydou Nourou Tall<br>
-        Sicap Amitié 2, Dakar<br>
-        <a href="mailto:wellness@naturisesn.com">wellness@naturisesn.com</a>
-      </address>
-    </div>
-    <div class="shell footer-bottom"><small>© 2026 Naturise</small></div>
-  </footer>
   <script src="/produits.js"></script>
   <script src="/boutique.js"></script>
 </body>
