@@ -1260,3 +1260,11 @@ body::after { animation: breathe 10s ease-in-out infinite; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .js-anim [data-reveal], .js-anim .home-hero-copy > *, .js-anim .hero-stage, .js-anim .hero-main, .js-anim .hero-pick, .js-anim .hero-stamp, .js-anim .hero-blob, .js-anim .shop-hero-text > * { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; scale: 1 !important; }
 }
+
+/* Bannière boutique par catégorie : photo portrait à droite */
+.shop-hero.is-cat { background: radial-gradient(80% 120% at 100% 0%, rgb(198 255 61 / .35), transparent 60%), linear-gradient(120deg, #0b2f24, #0b503d); }
+.shop-hero.is-cat > img { position: absolute; inset: 0 0 0 auto; inline-size: min(42%, 30rem); block-size: 100%; object-fit: cover; object-position: center 25%; border-radius: 0; mask-image: linear-gradient(90deg, transparent, #000 35%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); }
+.shop-hero.is-cat::after { background: none; }
+@media (max-width: 52rem) {
+  .shop-hero.is-cat > img { inline-size: 55%; opacity: .75; }
+}

@@ -92,8 +92,9 @@
     title.textContent = cat ? categories[cat] : 'Tous nos produits';
     const heroImg = document.querySelector('.shop-hero > img');
     if (heroImg) {
-      const src = cat ? `/img/categories/${cat}-large.webp` : '/img/boutique-hero.webp';
+      const src = cat ? `/img/categories/${cat}.webp` : '/img/boutique-hero.webp';
       if (!heroImg.src.endsWith(src)) heroImg.src = src;
+      heroImg.parentElement.classList.toggle('is-cat', Boolean(cat));
     }
     for (const c of document.querySelectorAll('[data-chip]')) c.setAttribute('aria-pressed', String(c.dataset.chip === chip));
   }
