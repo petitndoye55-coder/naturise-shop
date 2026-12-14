@@ -117,7 +117,7 @@ def page_hero(name, eyebrow, title, lead, img):
 '''
 
 CAT_TILES = '    <div class="cat-tiles">\n' + "\n".join(
-    f'      <a class="cat-tile" href="/boutique.html?categorie={k}"><img src="/{img}" alt="" width="900" height="1200" loading="lazy"><span>{n.replace("&","&amp;")}<small>Découvrir →</small></span></a>'
+    f'      <a class="cat-tile cat-{k}" href="/boutique.html?categorie={k}"><img src="/{img}" alt="" width="900" height="1200" loading="lazy"><span>{n.replace("&","&amp;")}<small>Découvrir →</small></span></a>'
     for k,n,img in CATS) + '\n    </div>\n'
 
 HOME = f'''  <main id="contenu" tabindex="-1">
@@ -149,8 +149,8 @@ HOME = f'''  <main id="contenu" tabindex="-1">
     </div></section>
     <div class="shell">
 {TRUST}
-      <section class="home-section">
-        <div class="section-head"><div><p class="shop-eyebrow">Nos univers</p><h2>Acheter par catégorie</h2></div><a class="text-link" href="/boutique.html">Tout voir →</a></div>
+      <section class="home-section cat-section">
+        <div class="section-head"><div><p class="shop-eyebrow">Nos univers</p><h2>Acheter par <em>catégorie</em></h2></div><a class="text-link" href="/boutique.html">Tout voir →</a></div>
 {CAT_TILES}      </section>
       <section class="home-section">
         <div class="section-head"><div><p class="shop-eyebrow">Sélection</p><h2>Nos produits vedettes</h2></div><a class="text-link" href="/boutique.html">Voir la boutique →</a></div>

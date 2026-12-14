@@ -1268,3 +1268,29 @@ body::after { animation: breathe 10s ease-in-out infinite; }
 @media (max-width: 52rem) {
   .shop-hero.is-cat > img { inline-size: 55%; opacity: .75; }
 }
+
+/* ───── Section catégories en couleur ───── */
+.cat-section { position: relative; margin-block-start: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.75rem, 4vw, 3rem); border-radius: 2rem; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, rgb(11 80 61 / .88) 0%, rgb(8 123 84 / .78) 55%, rgb(168 224 26 / .55) 100%);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 30px 60px rgb(11 47 36 / .18); }
+.cat-section::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/img/decor-feuilles.svg") right -60px top -60px / 520px auto no-repeat; filter: invert(1); opacity: .12; }
+.cat-section::after { content: ""; position: absolute; z-index: -1; inline-size: 26rem; block-size: 26rem; left: -8rem; bottom: -12rem; border-radius: 50%; background: radial-gradient(circle, rgb(198 255 61 / .45), transparent 65%); }
+.cat-section .section-head h2 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); text-shadow: 0 2px 18px rgb(0 0 0 / .2); }
+.cat-section .section-head h2 em { color: var(--fluo); font-style: italic; }
+.cat-section .shop-eyebrow { display: inline-block; background: var(--fluo); color: var(--ink); padding: .25rem .75rem; border-radius: 99px; margin-block-end: .5rem; }
+.cat-section .text-link { color: var(--ink); background: #fff; padding: .55rem 1.1rem; border-radius: 99px; }
+.cat-section .text-link:hover { background: var(--fluo); text-decoration: none; }
+.cat-section .cat-tile { border: 3px solid rgb(255 255 255 / .55); box-shadow: 0 18px 40px rgb(0 0 0 / .22); }
+.cat-tile::after { background: linear-gradient(180deg, transparent 35%, var(--tint, rgb(11 40 31)) 100%); opacity: .92; }
+.cat-vitamines-complements { --tint: rgb(196 112 10 / .95); }
+.cat-nutrition-sportive { --tint: rgb(8 90 62 / .95); }
+.cat-aromatherapie { --tint: rgb(106 62 150 / .95); }
+.cat-soins-de-la-peau { --tint: rgb(176 74 58 / .95); }
+.cat-tile span { font-size: clamp(1.3rem, 2vw, 1.65rem); text-shadow: 0 2px 12px rgb(0 0 0 / .45); line-height: 1.1; }
+.cat-tile small { display: inline-flex; align-items: center; gap: .3rem; margin-block-start: .6rem; padding: .35rem .8rem; border-radius: 99px; background: var(--fluo); color: var(--ink) !important; font-weight: 700; font-size: .8rem; text-shadow: none; transition: transform .25s var(--ease), background .25s; }
+.cat-tile:hover small { transform: translateX(4px); background: #fff; }
+@media (max-width: 52rem) {
+  .cat-section { padding: 1.25rem; border-radius: 1.5rem; margin-inline: -.25rem; }
+  .cat-tile span { font-size: 1.1rem; left: .75rem; right: .75rem; bottom: .75rem; }
+  .cat-tile small { font-size: .72rem; padding: .25rem .6rem; }
+}
