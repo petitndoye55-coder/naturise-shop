@@ -79,7 +79,8 @@ FOOT = f'''  <section class="wa-band"><div class="shell wa-band-inner">
       </address>
     </div>
     <div class="shell footer-bottom"><small>© 2026 Naturise · Dakar, Sénégal</small></div>
-  </footer>
+  <p class="credit-debery" style="margin:0;padding:12px 16px;text-align:center;font-size:12px">Site entièrement réalisé par <a href="https://www.debery-tech.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Debery Tech</a></p>
+</footer>
   <button class="cart-fab" type="button" data-cart-open aria-label="Ouvrir le panier">🛒 <span data-cart-count>0</span></button>
   <dialog class="cart-dialog" data-cart aria-labelledby="panier-titre">
     <form method="dialog" class="cart-head"><h2 id="panier-titre">Mon panier</h2><button aria-label="Fermer">✕</button></form>
